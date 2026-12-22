@@ -1,0 +1,55 @@
+WeatherScope change log
+
+V2.6 (22 December 2026)
+  - Analysis tab: changing an option (From, to, Element, Second element, Year, Month, Day, Number or Date) now draws the graph again by itself. Before, the graph stayed as it was until Draw was pressed, so the first settings seemed to be fixed.
+  - Analysis tab: only the options the chosen analysis uses are shown. Before, the others stayed on the screen greyed out, still showing Maximum temperature and Air pressure, which looked like settings that could not be changed. A note says when a graph always shows the same elements.
+  - Analysis tab: when the chosen element has no readings in the chosen days, a message now says so. Before, Maximum temperature (or Air pressure for the second element) was drawn in its place without a word. Station against reference (ERA5) does the same for elements the reference does not have.
+  - Loading again (or leaving values out on the Data tab) keeps the options chosen on the Analysis tab instead of putting them back to the starting ones.
+  - Analysis tab, Monthly summary and Annual and seasonal summary: the second graph now shows the Second element, which can be any element; it starts as Rainfall. Each summary remembers its own second element, and the columns of the chosen elements are added at the end of the table. Reports still show rainfall.
+  - Annual and seasonal summary: elements whose seasons are all much alike, such as air pressure, are drawn as points on a close-up scale. Before, they were bars from zero, which all looked the same height.
+  - Versions V2.4 and V2.5 were not published. The pictures in the manual were made with an earlier version, so they still show the greyed boxes.
+
+V2.3 (9 December 2026)
+  - Manual: section 14 now gives general points to check with whoever keeps the records, and the note on forecast scores no longer quotes figures, so nothing in the manual comes from one station. The Satellite images tab falls back to the neutral position 52.5 N 1.5 W when no station position is given. No change to the analyses.
+
+V2.2 (9 December 2026)
+  - Prepared for public release on GitHub. The station details now start with neutral example values (station name My weather station, position 52.5 N 1.5 W) instead of the details of the station the program was first written for; enter your own on the Data tab. The pictures in the manual now use made-up example data. Feedback and problem reports now go to contact@astronomy.me.uk. No change to the analyses.
+
+V2.1 (8 December 2026)
+  - Changes after an independent software audit (8 December 2026). Reading tables: year-first dates such as 2024-03-05 are no longer read as 3 May; Excel day numbers are converted; rows with unreadable dates are listed. A wind column whose heading gives a unit (km/h, mph, knots, m/s) is never taken for Beaufort force; snow in inches is converted to cm (not mm); readings taken more often than daily use the highest maximum and lowest minimum; rain gauges that give a running total (resetting each day, or never resetting) are no longer added up twice.
+  - Completeness: monthly totals with days missing are no longer used as full totals (normals, drought index, trends); the summaries show the days with rain data; reports say when rainfall is incomplete instead of reporting 0.0 mm. Values left out by the checks now also leave out what was worked out from them (Beaufort force from km/h, humidity from the wet and dry bulb).
+  - Forecast scores are now fair: the analogue hindcast uses only earlier days, the climatology yardstick only earlier days, and the regression is tested on later days only. Missing next-day readings are no longer counted as 'no rain' or 'no frost'. Return periods use complete years only, are not given beyond twice the record length and show a 90 % range. The drought index no longer fails when monthly totals do not vary. The neutron-monitor drop is measured against earlier days only.
+  - Safety of files: reports never replace an earlier report (a number is added to the name); the checked data can never be saved over one of the station's own files; text that looks like a spreadsheet formula is saved as text; saved downloads are written completely before they replace the old copy, and reference weather is saved for each station position separately (so a download for another place is never used). The Solar and UV analysis follows the dates chosen. Reports list any section that could not be made, and a report for a year or month with no observations says so.
+  - Reliability: only one job (loading, a download, a report) runs at a time; closing the GNU Radio window waits for a job still writing files; in the small-blocks flowgraph a failed block stops the blocks that depend on it and old data is never shown as new. The install and build batch files now stop and say FAILED when a step fails.
+  - Manuals: version line corrected (it said Version 1.0); new section 13 note 'Reading tables, checks and fair tests'; index rebuilt.
+
+V2.0 (8 December 2026)
+  - Send feedback / report a problem: a button at the top of the window (and on the Manual tab) opens a form for a problem report, suggestion or question. It fills in a new email to the author in your own email program, with optional technical details (version, edition, computer, last problem message - never any weather data); you read it and press Send. It can also copy the message or save it as a text file.
+  - The manual now ends with an index (section 19), with links to the sections, both in the program and in the Word and web-page manuals.
+
+V1.9 (8 December 2026)
+  Analysis tab, Wet and dry spells: the Spells through the record graph now labels its left axis 20, 10, 0, 10, 20 (dry spells above the line, wet spells below) instead of showing minus numbers for the wet spells.
+
+V1.8 (8 December 2026)
+  Tab 1: Browse now opens a folder chooser that also lists the weather files (.xls, .xlsx, .csv) in each folder, so you can see you have the right folder. The Windows folder picker used before showed folders only.
+
+V1.7 (8 December 2026)
+  Downloads tab: after a download (reference weather, neutron monitor, Met Office station, another series) the program now switches to the Analysis tab and draws the matching analysis again. Before, if that analysis was already selected, the old no-data-yet message stayed on the screen although the data had arrived.
+
+V1.6 (8 December 2026)
+  Tab 2: Monthly summary and Annual and seasonal summary now use the Element box (it was greyed out): the top (monthly) or left (seasons) graph shows the chosen element - pressure, humidity, wind, cloud, soil, sun and so on - and its mean or total, highest and lowest are added at the end of the table. A temperature element gives the familiar temperature graph; the rainfall graph is always shown.
+
+V1.5 (8 December 2026)
+  Tab 1: the Files read list is now in chronological order (by the first date in each file) instead of alphabetical order of file name; files that could not be read are listed at the end.
+
+V1.4 (8 December 2026)
+  Built-in Satellite Weather Viewer updated from V1.2 to V1.3:
+    - Info buttons open the illustrated Satellite & Product Guide at the entry for the chosen satellite/product
+      (what the satellite is, the type of data, how to read the colours, explained example images, agency links).
+    - Layer list brought up to date (NOAA-21 first, ended Terra / Suomi-NPP layers removed, 30-min IMERG added).
+    - Colour-key fixes: infrared palette direction, air-mass products, NOAA GOES colour images, daily IMERG.
+  Satellite_Guide_V1.3_081226.html and the Satellite Weather Viewer V1.3 manual added to the Manuals folder.
+  Version numbers V1.1 to V1.3 were not used for WeatherScope; the number goes from V1.0 to V1.4.
+
+V1.0 (8 December 2026)
+  First version: stand-alone, GNU Radio and GNU Radio small blocks editions.
